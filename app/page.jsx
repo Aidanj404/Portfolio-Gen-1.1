@@ -403,8 +403,8 @@ export default function HomePage() {
                 <span>CSS</span>
               </div>
               <div className="project-links">
-                <a href="https://github.com/Aidanj404/Portfolio-Gen-1" target="_blank" rel="noopener noreferrer" className="plink">
-                  Project Files →
+                <a href="https://github.com/Aidanj404/Portfolio-Gen-1.1" target="_blank" rel="noopener noreferrer" className="plink">
+                  Project Files Github →
                 </a>
               </div>
               <div className="project-glyph">🌐</div>
@@ -423,8 +423,8 @@ export default function HomePage() {
                 <span>__</span>
               </div>
               <div className="project-links">
-                <a href="#" className="plink">Demo →</a>
-                <a href="#" className="plink">Code →</a>
+                <a href="#" className="plink">__</a>
+                <a href="#" className="plink">__</a>
               </div>
               <div className="project-glyph">🚀</div>
             </article>
