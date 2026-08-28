@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 
 export default function HomePage() {
-  const [formState, setFormState] = useState({ name: '', email: '', subject: '', message: '' });
+  const [formState, setFormState] = useState({ name: '', email: '', subject: '', message: '', website: '' });
   const [status, setStatus] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -28,18 +28,23 @@ export default function HomePage() {
     setStatus('');
 
     try {
+      const payload = {
+        ...formState,
+        website: formState.website || '',
+      };
+
       const res = await fetch('/api/send-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formState),
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
 
       if (data.success) {
         setStatus('✓ Message sent! Thanks for reaching out.');
-        setFormState({ name: '', email: '', subject: '', message: '' });
+        setFormState({ name: '', email: '', subject: '', message: '', website: '' });
       } else {
-        setStatus('⚠ Error sending message. Please try again.');
+        setStatus(`⚠ ${data.error || 'Error sending message. Please try again.'}`);
       }
     } catch (err) {
       setStatus(`⚠ ${err.message}`);
@@ -462,6 +467,16 @@ export default function HomePage() {
               </div>
             </div>
             <form ref={contactFormRef} className="contact-form" id="contactForm" noValidate onSubmit={handleSubmit}>
+              <input
+                type="text"
+                name="website"
+                value={formState.website}
+                onChange={handleChange}
+                tabIndex={-1}
+                autoComplete="off"
+                style={{ display: 'none' }}
+                aria-hidden="true"
+              />
               <div className="form-group">
                 <label htmlFor="name">Name</label>
                 <input type="text" id="name" name="name" placeholder="Your name" autoComplete="name" required value={formState.name} onChange={handleChange} />
